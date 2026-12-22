@@ -8,6 +8,9 @@
     <meta name="description" content="An interactive map of all Meshtastic nodes.">
     <link rel="icon" type="image/webp" href="/icon.webp"/>
 
+    <!-- runtime config from the server's environment (e.g. CARTO_API_KEY), needed before the map loads -->
+    <script src="/config.js"></script>
+
     <!-- apply dark mode before first paint, so there's no flash of the light theme -->
     <script>
         (function() {
@@ -3051,11 +3054,21 @@
         attribution: 'Tiles &copy; <a href="https://developers.arcgis.com/documentation/mapping-apis-and-services/deployment/basemap-attribution/">Esri</a> | Data from <a target="_blank" href="https://meshtastic.org/docs/software/intergrations/mqtt/">Meshtastic</a>'
 	});
 	
-	var CartoDark = L.tileLayer('http://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png', {
+	// carto basemaps take an optional api key (CARTO_API_KEY, served via /config.js), passed as ?key=
+	// on every tile request - https://carto.com/basemaps/apikey/
+	var cartoApiKey = (window.MAP_CONFIG && window.MAP_CONFIG.cartoApiKey) || null;
+	function getCartoTileUrl(tilePath) {
+		if(cartoApiKey){
+			return `https://basemaps.cartocdn.com/${tilePath}?key=${encodeURIComponent(cartoApiKey)}`;
+		}
+		return `http://basemaps.cartocdn.com/${tilePath}`;
+	}
+
+	var CartoDark = L.tileLayer(getCartoTileUrl('dark_all/{z}/{x}/{y}.png'), {
 		attribution: 'Tiles &copy; Map tiles by CartoDB, under CC BY 3.0. Data by OpenStreetMap, under ODbL. | Data from <a target="_blank" href="https://meshtastic.org/docs/software/intergrations/mqtt/">Meshtastic</a>'
 	});
 	
-	var Cartovoyager = L.tileLayer('http://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png', {
+	var Cartovoyager = L.tileLayer(getCartoTileUrl('rastertiles/voyager/{z}/{x}/{y}.png'), {
 		attribution: 'Tiles &copy; Map tiles by CartoDB, under CC BY 3.0. Data by OpenStreetMap, under ODbL. | Data from <a target="_blank" href="https://meshtastic.org/docs/software/intergrations/mqtt/">Meshtastic</a>'
 	});
 	

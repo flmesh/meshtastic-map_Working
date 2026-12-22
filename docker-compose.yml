@@ -27,6 +27,7 @@ services:
     environment:
       DATABASE_URL: "mysql://root:password@database:3306/meshtastic-map?connection_limit=100"
       MAP_OPTS: "${MAP_OPTS:-}" # add any custom index.js options here
+      CARTO_API_KEY: "${CARTO_API_KEY:-}" # optional carto basemaps api key, https://carto.com/basemaps/apikey/
 
   # runs the database to store everything from mqtt
   database:

@@ -73,6 +73,15 @@ const app = express();
 // enable compression
 app.use(compression());
 
+app.get('/config.js', (req, res) => {
+    const config = {
+        cartoApiKey: process.env.CARTO_API_KEY || null,
+    };
+    res.set('Cache-Control', 'no-store');
+    res.type('application/javascript');
+    res.send(`window.MAP_CONFIG = ${JSON.stringify(config)};`);
+});
+
 // serve files inside the public folder from /
 app.use('/', express.static(path.join(__dirname, 'public')));
 

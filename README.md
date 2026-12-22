@@ -226,6 +226,14 @@ MAP_PORT=9090
 DB_PORT=3307
 ```
 
+### CARTO basemaps API key
+
+The "CartoDb Voyager" and "CartoDb Dark Matter" base layers need a [CARTO basemaps API key](https://carto.com/basemaps/apikey/). Set the Env`CARTO_API_KEY` and the map tiles will be displayed, if the key is not present or invalid the tiles will say *API Key Required*. Note the key is sent to visitors' browsers, so restrict it to your site's domain in the CARTO dashboard.
+
+```
+CARTO_API_KEY=your-key-here
+```
+
 ## Testing
 
 To execute unit tests, run the following;
