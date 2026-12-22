@@ -12,6 +12,7 @@ services:
     environment:
       DATABASE_URL: "mysql://root:password@database:3306/meshtastic-map?connection_limit=100"
       MQTT_OPTS: "${MQTT_OPTS:-}" # add any custom mqtt.js options here
+      PROTOBUFS_REVISION: "${PROTOBUFS_REVISION:-}" # meshtastic/protobufs commit to fetch, defaults to the production pin
 
   # runs the web map ui
   meshtastic-map:
